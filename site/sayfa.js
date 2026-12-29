@@ -12,9 +12,10 @@ function taslakSec(n) {
   sec(".kat").forEach(k => { k.inert = k.dataset.taslak !== String(n) })
   sec("#baslik p").forEach(p => { p.hidden = p.dataset.taslak !== String(n) })
   sec("[data-sutun]").forEach(h => h.classList.toggle("secili", h.dataset.sutun === String(n)))
-  if (film.getAttribute("src") !== `film/taslak-${n}.mp4`) {
-    film.poster = `gorseller/taslak-${n}-film.jpg`
-    film.src = `film/taslak-${n}.mp4`
+  const ek = film.dataset.ek || ""
+  if (film.getAttribute("src") !== `film/taslak-${n}${ek}.mp4`) {
+    film.poster = `gorseller/taslak-${n}-film${ek}.jpg`
+    film.src = `film/taslak-${n}${ek}.mp4`
     film.setAttribute("aria-label", `${n}. taslağın 22 saniyelik filmi`)
   }
   kimlik("yedek").src = `gorseller/taslak-${n}-model.jpg`
@@ -24,7 +25,7 @@ function taslakSec(n) {
 const adresten = () => Number((location.hash.match(/^#taslak-([123])$/) || [0, 1])[1])
 sec("[data-sec]").forEach(b => b.addEventListener("click", () => {
   taslakSec(Number(b.dataset.sec))
-  history.replaceState(null, "", `#taslak-${taslak}`)
+  history.replaceState(null, "", `${location.pathname}${location.search}#taslak-${taslak}`)
 }))
 addEventListener("hashchange", () => taslakSec(adresten()))
 
@@ -211,6 +212,7 @@ function sahneKur() {
     }
   }
   const iste = () => { bekleyen ||= requestAnimationFrame(ciz) }
+  const sinirla = u => Math.min(5200, Math.max(1100, u))
   const dur = () => { cancelAnimationFrame(hareket); hareket = 0 }
   const isaretle = ad => sec("[data-bakis]").forEach(b => b.setAttribute("aria-pressed", b.dataset.bakis === ad))
 
@@ -234,20 +236,31 @@ function sahneKur() {
     iste()
   }
 
-  let tut = null
-  tuval.addEventListener("pointerdown", e => { if (e.isPrimary && !e.button) { tut = [e.clientX, e.clientY]; tuval.setPointerCapture(e.pointerId) } })
-  tuval.addEventListener("pointermove", e => {
-    if (!tut || !e.isPrimary) return
-    dondur((e.clientX - tut[0]) * -.3, (e.clientY - tut[1]) * .25)
-    tut = [e.clientX, e.clientY]
+  // Bir parmak döndürür, iki parmak yakınlaştırır.
+  const parmak = new Map()
+  const aralik = () => { const [a, b] = [...parmak.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 }
+  tuval.addEventListener("pointerdown", e => {
+    if (e.button || parmak.size > 1) return
+    parmak.set(e.pointerId, [e.clientX, e.clientY])
+    tuval.setPointerCapture(e.pointerId)
   })
-  for (const ad of ["pointerup", "pointercancel"]) tuval.addEventListener(ad, () => { tut = null })
+  tuval.addEventListener("pointermove", e => {
+    const eski = parmak.get(e.pointerId)
+    if (!eski) return
+    const once = parmak.size > 1 && aralik()
+    parmak.set(e.pointerId, [e.clientX, e.clientY])
+    if (!once) return dondur((e.clientX - eski[0]) * -.3, (e.clientY - eski[1]) * .25)
+    dur()
+    kam.uzak = sinirla(kam.uzak * once / aralik())
+    iste()
+  })
+  for (const ad of ["pointerup", "pointercancel"]) tuval.addEventListener(ad, e => parmak.delete(e.pointerId))
   tuval.addEventListener("keydown", e => {
     const y = { ArrowLeft: [6, 0], ArrowRight: [-6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]
     if (y) { e.preventDefault(); dondur(...y) }
   })
   sec("[data-bakis]").forEach(b => b.addEventListener("click", () => { isaretle(b.dataset.bakis); git(bakisAl(b.dataset.bakis)) }))
-  sec("[data-yakin]").forEach(b => b.addEventListener("click", () => git({ ...kam, uzak: Math.min(5200, Math.max(1100, kam.uzak * b.dataset.yakin)) }, 250)))
+  sec("[data-yakin]").forEach(b => b.addEventListener("click", () => git({ ...kam, uzak: sinirla(kam.uzak * b.dataset.yakin) }, 250)))
   tuval.addEventListener("webglcontextlost", () => { tuval.hidden = true; etiketler.hidden = true; kimlik("arac").hidden = true; kimlik("yedek").hidden = false })
   tuval.hidden = false
   kimlik("arac").hidden = false

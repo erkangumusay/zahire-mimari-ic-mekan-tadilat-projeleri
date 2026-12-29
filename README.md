@@ -42,7 +42,7 @@ HTML, CSS ve JavaScript ile yazıldı; kütüphane ve derleme adımı yok. Bilgi
 
 | Yol | İçerik |
 |---|---|
-| `index.html`, `site/` | Sayfa, görünüm ve üç boyutlu model |
+| `index.html`, `mobil/`, `site/` | Bilgisayar sayfası, telefon sayfası, görünüm ve üç boyutlu model |
 | `gorseller/`, `cizimler/`, `film/` | Görseller, ölçülü planlar ve 22 saniyelik filmler |
 
 ## Kullanım hakkı

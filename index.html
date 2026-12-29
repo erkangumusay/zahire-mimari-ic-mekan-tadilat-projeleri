@@ -7,6 +7,11 @@
 <meta name="description" content="Zemin kat yenileme önerisi için üç taslak. Modeli döndürün, filmi izleyin, planları karşılaştırın.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#183630">
+<script>
+  // Telefon kendi sayfasına gider, "?tam" ile bu sayfada kalınır.
+  if (!location.search.includes("tam") && matchMedia("(pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 500px)").matches)
+    location.replace("mobil/" + (location.protocol === "file:" ? "index.html" : "") + location.hash)
+</script>
 <link rel="icon" href="site/ikon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site/stil.css">
 </head>

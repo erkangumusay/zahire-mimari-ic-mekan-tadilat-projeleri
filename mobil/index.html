@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zemin kat yenileme: üç taslak | Mimar Erkan GÜMÜŞAY</title>
+<meta name="description" content="Zemin kat yenileme önerisi için üç taslak, telefon sayfası.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#183630">
+<link rel="icon" href="site/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/mobil.css">
+</head>
+<body>
+<header class="secim" role="group" aria-label="Taslak seçimi">
+  <button type="button" data-sec="1" aria-pressed="true">1. Taslak</button>
+  <button type="button" data-sec="2" aria-pressed="false">2. Taslak</button>
+  <button type="button" data-sec="3" aria-pressed="false">3. Taslak</button>
+</header>
+<main>
+  <section class="ekran" id="ekran-model" role="tabpanel" aria-labelledby="sekme-model">
+    <div class="sahne" id="sahne">
+      <img id="yedek" src="gorseller/taslak-1-model.jpg" width="1920" height="1080" alt="Zemin katın şematik modeli">
+      <canvas id="tuval" tabindex="0" role="application" aria-label="Üç boyutlu model. Bir parmakla döndürün, iki parmakla yakınlaşın." hidden></canvas>
+      <div id="etiketler" aria-hidden="true"></div>
+      <div class="baslik" id="baslik"><h1>Zemin kat yenileme</h1><p data-taslak="1">Geniş arşiv, kompakt WC</p><p data-taslak="2" hidden>WC'ler iki ayrı yanda</p><p data-taslak="3" hidden>Geniş arşiv, beş kabinli WC</p></div>
+      <div class="arac" id="arac" hidden>
+        <div role="group" aria-label="Bakış">
+          <button type="button" data-bakis="genel" aria-pressed="true">Genel</button>
+          <button type="button" data-bakis="on" aria-pressed="false">Giriş</button>
+          <button type="button" data-bakis="orta" aria-pressed="false">Makam</button>
+          <button type="button" data-bakis="arka" aria-pressed="false">Arka</button>
+          <button type="button" data-bakis="ust" aria-pressed="false">Üstten</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ekran" id="ekran-plan" role="tabpanel" aria-labelledby="sekme-plan" inert>
+    <div class="planlar" id="planlar"><div class="yigin"><img class="kat" data-taslak="1" src="gorseller/taslak-1-plan-dikey.svg" width="554" height="950" alt="1. taslak kat planı: Geniş arşiv, kompakt WC. Giriş üstte."><img class="kat" data-taslak="2" inert src="gorseller/taslak-2-plan-dikey.svg" width="554" height="950" alt="2. taslak kat planı: WC'ler iki ayrı yanda. Giriş üstte."><img class="kat" data-taslak="3" inert src="gorseller/taslak-3-plan-dikey.svg" width="508" height="950" alt="3. taslak kat planı: Geniş arşiv, beş kabinli WC. Giriş üstte."></div></div>
+    <p class="ipucu">İki parmakla ya da çift dokunarak yakınlaşın</p>
+  </section>
+  <section class="ekran" id="ekran-film" role="tabpanel" aria-labelledby="sekme-film" inert>
+    <video id="film" data-ek="-dikey" controls playsinline muted loop preload="none" width="1080" height="1920" poster="gorseller/taslak-1-film-dikey.jpg" src="film/taslak-1-dikey.mp4" aria-label="1. taslağın 22 saniyelik filmi"></video>
+  </section>
+  <section class="ekran bilgi" id="ekran-bilgi" role="tabpanel" aria-labelledby="sekme-bilgi" tabindex="0" inert>
+    <div class="yigin"><div class="kat" data-taslak="1"><div class="ozet"><div><h3>Arka bölüm</h3><ul class="odalar"><li><span>Arşiv</span><b>19,5 m²</b></li><li><span>Kadın WC</span><b>5,5 m²</b></li><li><span>Erkek WC</span><b>5,5 m²</b></li><li><span>Depo / teknik</span><b>10 m²</b></li></ul></div>
+<div><h3>Güçlü yanı</h3><p>Arşiv ve depo birlikte çözülür, WC'ler bugünkü ıslak hacimde kalır.</p></div><div><h3>Dikkat edilecek</h3><p>Her WC'de tek kabin var, kalabalık saatte sıra olabilir.</p></div></div>
+<p><a class="dugme" href="cizimler/taslak-1-kat-plani.pdf" target="_blank" rel="noopener">1. taslağın ölçülü planı (PDF, A3)</a></p></div><div class="kat" data-taslak="2" inert><div class="ozet"><div><h3>Arka bölüm</h3><ul class="odalar"><li><span>Kadın WC</span><b>9,5 m²</b></li><li><span>Erkek WC</span><b>11,4 m²</b></li><li><span>Depo / teknik, sol</span><b>9,5 m²</b></li><li><span>Depo / teknik, sağ</span><b>10 m²</b></li></ul></div>
+<div><h3>Güçlü yanı</h3><p>İki WC birbirinden tamamen ayrıdır, her birinde iki kabin var.</p></div><div><h3>Dikkat edilecek</h3><p>Kadın WC için koridorun altından yeni pis su hattı gerekir. Genel arşiv yok.</p></div></div>
+<p><a class="dugme" href="cizimler/taslak-2-kat-plani.pdf" target="_blank" rel="noopener">2. taslağın ölçülü planı (PDF, A3)</a></p></div><div class="kat" data-taslak="3" inert><div class="ozet"><div><h3>Arka bölüm</h3><ul class="odalar"><li><span>Arşiv</span><b>19,5 m²</b></li><li><span>Erkek WC</span><b>11,4 m²</b></li><li><span>Kadın WC</span><b>10 m²</b></li></ul></div>
+<div><h3>Güçlü yanı</h3><p>Beş kabinli WC ile tek parça geniş arşiv aynı düzende.</p></div><div><h3>Dikkat edilecek</h3><p>Kadın WC için yeni pis su hattı gerekir. Ayrı depo kalmaz.</p></div></div>
+<p><a class="dugme" href="cizimler/taslak-3-kat-plani.pdf" target="_blank" rel="noopener">3. taslağın ölçülü planı (PDF, A3)</a></p></div></div>
+    <h2>Üç taslağın farkı</h2>
+    <table>
+      <thead><tr><td></td><th scope="col" data-sutun="1">1. Taslak</th><th scope="col" data-sutun="2">2. Taslak</th><th scope="col" data-sutun="3">3. Taslak</th></tr></thead>
+      <tbody><tr><th scope=row>WC yeri</th><td data-sutun="1">İkisi de sağda</td><td data-sutun="2">Kadın solda, erkek sağda</td><td data-sutun="3">İkisi de sağda, art arda</td></tr><tr><th scope=row>Kadın WC</th><td data-sutun="1">1 klozet, 2 lavabo</td><td data-sutun="2">2 klozet, 2 lavabo</td><td data-sutun="3">2 alaturka, 2 lavabo</td></tr><tr><th scope=row>Erkek WC</th><td data-sutun="1">1 klozet, 1 pisuar, 1 lavabo</td><td data-sutun="2">2 klozet, 2 pisuar, 2 lavabo</td><td data-sutun="3">3 alaturka, 1 pisuar, 2 lavabo</td></tr><tr><th scope=row>WC alanı</th><td data-sutun="1">5,5 + 5,5 m²</td><td data-sutun="2">9,5 + 11,4 m²</td><td data-sutun="3">10 + 11,4 m²</td></tr><tr><th scope=row>Arşiv</th><td data-sutun="1">19,5 m²</td><td data-sutun="2">Yok</td><td data-sutun="3">19,5 m²</td></tr><tr><th scope=row>Depo / teknik</th><td data-sutun="1">10 m²</td><td data-sutun="2">9,5 + 10 m²</td><td data-sutun="3">Yok</td></tr><tr><th scope=row>Pis su</th><td data-sutun="1">Bugünkü yerinde</td><td data-sutun="2">Kadın WC'ye yeni hat</td><td data-sutun="3">Kadın WC'ye yeni hat</td></tr></tbody>
+    </table>
+    <p>Ön ve orta bölüm üçünde de aynıdır: fuaye ve fiş bankosu 22,8 m², kilitli fiş arşivi 8 m², makam ve toplantı 50 m², çay ocağı 19,5 m².</p>
+    <p class="not">Tasarım önerisidir, model şematiktir. Ölçüler, gider yerleri ve arka sağdaki merdivenin durumu yerinde kontrol edilir.</p>
+    <p><button type="button" class="dugme" id="paylas" hidden>Bağlantıyı paylaş</button></p>
+    <p class="not">Mimar Erkan GÜMÜŞAY · <a href="index.html?tam">Bilgisayar sayfası</a></p>
+  </section>
+</main>
+<nav class="sekmeler" role="tablist" aria-label="Bölümler">
+  <button type="button" role="tab" id="sekme-model" aria-controls="ekran-model" aria-selected="true">Model</button>
+  <button type="button" role="tab" id="sekme-plan" aria-controls="ekran-plan" aria-selected="false" tabindex="-1">Plan</button>
+  <button type="button" role="tab" id="sekme-film" aria-controls="ekran-film" aria-selected="false" tabindex="-1">Film</button>
+  <button type="button" role="tab" id="sekme-bilgi" aria-controls="ekran-bilgi" aria-selected="false" tabindex="-1">Bilgi</button>
+</nav>
+<script src="site/model-1.js"></script>
+<script src="site/model-2.js"></script>
+<script src="site/model-3.js"></script>
+<script src="site/sayfa.js"></script>
+<script src="site/mobil.js"></script>
+</body>
+</html>
