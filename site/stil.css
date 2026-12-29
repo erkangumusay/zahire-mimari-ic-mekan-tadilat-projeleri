@@ -74,3 +74,4 @@ footer .ic { padding: 28px 24px; max-width: 1240px; }
   thead td { width: 21%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+footer a { display: inline-block; padding: 8px 0; color: var(--altin); }
