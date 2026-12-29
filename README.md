@@ -46,6 +46,10 @@ HTML, CSS ve JavaScript ile yazıldı; kütüphane ve derleme adımı yok. Bilgi
 | `bilgisayar/`, `mobil/`, `site/` | Bilgisayar sayfası, telefon sayfası, görünüm ve üç boyutlu model |
 | `gorseller/`, `cizimler/`, `film/` | Görseller, ölçülü planlar ve 22 saniyelik filmler |
 
+## İletişim
+
+Mimar Erkan Gümüşay: [erkangum1@gmail.com](mailto:erkangum1@gmail.com)
+
 ## Kullanım hakkı
 
 Tasarım, çizimler, görseller ve filmler izinsiz kullanılamaz, çoğaltılamaz.
